@@ -260,9 +260,13 @@ from .services import (
 
 
 def _numero_commande():
+    # Préfixe TCH (TCHILMIN) depuis le 30/12/2026 ; les anciennes commandes
+    # gardent PFR et comptent encore, pour que la numérotation continue.
     annee = datetime.now().year
-    n = Commande.objects.filter(numero__startswith=f'PFR-{annee}-').count() + 1
-    return f'PFR-{annee}-{n:05d}'
+    n = Commande.objects.filter(
+        Q(numero__startswith=f'TCH-{annee}-') | Q(numero__startswith=f'PFR-{annee}-')
+    ).count() + 1
+    return f'TCH-{annee}-{n:05d}'
 
 
 class ValiderPanierView(APIView):

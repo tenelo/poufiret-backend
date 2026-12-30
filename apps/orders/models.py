@@ -199,7 +199,7 @@ class Commande(models.Model):
     numero = models.CharField(
         _('numéro de commande'),
         max_length=30, unique=True,
-        help_text=_('Ex: PFR-2026-00125 (généré automatiquement).'),
+        help_text=_('Ex: TCH-2026-00125 (généré automatiquement).'),
     )
     user = models.ForeignKey(
         User, on_delete=models.PROTECT,
