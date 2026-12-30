@@ -9,6 +9,7 @@ from django.utils import timezone
 from rest_framework import permissions, status
 from rest_framework.views import APIView
 from rest_framework.response import Response
+from apps.core.pagination import StandardPagination
 from apps.catalog.models import Article, OptionGroupe, Supplement, Variante
 from apps.restaurants import gabarits
 from apps.restaurants import services as services_restaurants
@@ -75,6 +76,20 @@ def _commandes_qs():
             .prefetch_related(Prefetch(
                 'lignes', queryset=LigneCommande.objects.select_related('article')
                 .prefetch_related('article__images'))))
+
+
+def _reponse_commandes(request, qs, view):
+    """Commandes serialisees : page {count, next, previous, results} si
+    ?page_size= est fourni (application mobile), sinon liste complete comme
+    avant (admin web, anciennes versions de l'app)."""
+    contexte = {'request': request}
+    if 'page_size' not in request.query_params:
+        return Response(CommandeSerializer(qs, many=True, context=contexte).data)
+    paginateur = StandardPagination()
+    page = paginateur.paginate_queryset(
+        qs.order_by('-created_at', '-id'), request, view=view)
+    return paginateur.get_paginated_response(
+        CommandeSerializer(page, many=True, context=contexte).data)
 
 
 def _parser_date(valeur):
@@ -413,8 +428,8 @@ class ValiderPanierView(APIView):
 
 
 class MesCommandesClientView(APIView):
-    """GET /orders/commandes/ — commandes du client connecté (liste complète,
-    sans pagination, comme avant).
+    """GET /orders/commandes/ — commandes du client connecté : liste complète,
+    ou page par page avec ?page=&page_size= (voir _reponse_commandes).
 
     Filtres optionnels, combinables :
     - ?statut=
@@ -442,7 +457,7 @@ class MesCommandesClientView(APIView):
             qs = qs.filter(created_at__date__gte=du)
         if au:
             qs = qs.filter(created_at__date__lte=au)
-        return Response(CommandeSerializer(qs, many=True, context={'request': request}).data)
+        return _reponse_commandes(request, qs, self)
 
 
 class CommandesPartenaireView(APIView):
@@ -454,6 +469,7 @@ class CommandesPartenaireView(APIView):
       incluses), debut et fin peuvent être fournis seuls. Un paramètre
       mal formé est ignoré (pas d'erreur), pas de filtrage sur ce champ.
     Sans aucun de ces paramètres : comportement inchangé.
+    ?page=&page_size= : page par page (voir _reponse_commandes).
     """
     permission_classes = [permissions.IsAuthenticated]
     def get(self, request):
@@ -473,7 +489,7 @@ class CommandesPartenaireView(APIView):
             if fin:
                 qs = qs.filter(created_at__date__lte=fin)
 
-        return Response(CommandeSerializer(qs, many=True, context={'request': request}).data)
+        return _reponse_commandes(request, qs, self)
 
 
 class ResumeCommandesPartenaireView(APIView):
