@@ -414,8 +414,8 @@ class PubPoufiret(ImagesOptimiseesMixin, ModeleBase):
                                  blank=True, related_name='pubs_poufiret_creees', verbose_name='créée par')
 
     class Meta:
-        verbose_name = 'pub Poufiret'
-        verbose_name_plural = 'pubs Poufiret'
+        verbose_name = 'pub TCHILMIN'
+        verbose_name_plural = 'pubs TCHILMIN'
         ordering = ['ordre', 'cree_le']
 
     def __str__(self):
@@ -427,7 +427,7 @@ class ImpressionPubPoufiret(ModeleBase):
     ImpressionPublicite, table séparée pour ne pas fausser les stats,
     quotas et exports des pubs partenaires)."""
     pub = models.ForeignKey(PubPoufiret, on_delete=models.CASCADE,
-                            related_name='impressions', verbose_name='pub Poufiret')
+                            related_name='impressions', verbose_name='pub TCHILMIN')
     utilisateur = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL,
                                     null=True, blank=True, related_name='impressions_pubs_poufiret')
     type_affichage = models.CharField('emplacement', max_length=20, choices=TypeAffichage.choices,
@@ -438,8 +438,8 @@ class ImpressionPubPoufiret(ModeleBase):
     cliquee = models.BooleanField('cliquée', default=False)
 
     class Meta:
-        verbose_name = 'impression de pub Poufiret'
-        verbose_name_plural = 'impressions de pubs Poufiret'
+        verbose_name = 'impression de pub TCHILMIN'
+        verbose_name_plural = 'impressions de pubs TCHILMIN'
         indexes = [
             models.Index(fields=['pub', 'utilisateur'], name='imp_poufiret_pub_user_idx'),
             models.Index(fields=['session', 'pub', 'type_affichage'], name='imp_poufiret_session_idx'),
@@ -463,8 +463,8 @@ class EcranDecouverte(ImagesOptimiseesMixin, ModeleBase):
     est_actif = models.BooleanField('actif', default=True)
 
     class Meta:
-        verbose_name = 'écran « Découvrir Poufiret »'
-        verbose_name_plural = 'écrans « Découvrir Poufiret »'
+        verbose_name = 'écran « Découvrir TCHILMIN »'
+        verbose_name_plural = 'écrans « Découvrir TCHILMIN »'
         ordering = ['ordre', 'cree_le']
 
     def __str__(self):
@@ -476,19 +476,19 @@ class ParametresPoufiret(ModeleBase):
     ParametresPublicite)."""
     NB_ECRANS_MIN, NB_ECRANS_MAX = 3, 8
 
-    pubs_maison_actives = models.BooleanField('pubs Poufiret actives', default=False)
+    pubs_maison_actives = models.BooleanField('pubs TCHILMIN actives', default=False)
     frequence_pub_maison = models.PositiveIntegerField(
-        'fréquence (une pub Poufiret toutes les N pubs partenaires)', default=3)
+        'fréquence (une pub TCHILMIN toutes les N pubs partenaires)', default=3)
     duree_affichage_secondes = models.PositiveIntegerField(
-        "durée d'affichage d'une pub Poufiret (secondes)", default=5)
-    parcours_actif = models.BooleanField('parcours « Découvrir Poufiret » actif', default=False)
+        "durée d'affichage d'une pub TCHILMIN (secondes)", default=5)
+    parcours_actif = models.BooleanField('parcours « Découvrir TCHILMIN » actif', default=False)
     version_parcours = models.PositiveIntegerField(
         'version du parcours', default=0,
         help_text="Incrémentée à chaque publication : l'app remontre le parcours.")
 
     class Meta:
-        verbose_name = 'paramètres Poufiret'
-        verbose_name_plural = 'paramètres Poufiret'
+        verbose_name = 'paramètres TCHILMIN'
+        verbose_name_plural = 'paramètres TCHILMIN'
 
     @classmethod
     def obtenir(cls):
@@ -498,4 +498,4 @@ class ParametresPoufiret(ModeleBase):
         return obj
 
     def __str__(self):
-        return 'Paramètres Poufiret'
+        return 'Paramètres TCHILMIN'

@@ -479,7 +479,7 @@ class DemandeOTPSerializer(serializers.Serializer):
             # Option A : on (re)envoie un OTP meme si connu.
 
         code = CodeOTP.generer(tel, but=but)
-        envoyer_sms(tel, f"Poufiret : votre code de vérification est {code.code}")
+        envoyer_sms(tel, f"TCHILMIN : votre code de vérification est {code.code}")
         return {'deja_verifie': False, 'compte_existe': compte_existe,
                 'otp_envoye': True}
 

@@ -79,5 +79,5 @@ class TestPushWebView(APIView):
         if not nb:
             return _erreur('Aucun abonnement pour ce compte : activez les notifications sur cet appareil.')
         push_web.envoyer_push_web([request.user], 'Notification de test',
-                                  'Les notifications Poufiret fonctionnent sur cet appareil.')
+                                  'Les notifications TCHILMIN fonctionnent sur cet appareil.')
         return Response({'nb_abonnements': nb}, status=status.HTTP_202_ACCEPTED)

@@ -124,7 +124,7 @@ class PubsPoufiretAdminView(APIView):
         s = PubPoufiretAdminSerializer(data=request.data, context={'request': request})
         s.is_valid(raise_exception=True)
         pub = s.save(cree_par=request.user)
-        _journaliser(request.user, 'pub_poufiret_creer', f'Pub Poufiret « {pub.titre} » ({pub.id}) créée.')
+        _journaliser(request.user, 'pub_poufiret_creer', f'Pub TCHILMIN « {pub.titre} » ({pub.id}) créée.')
         return Response(PubPoufiretAdminSerializer(pub, context={'request': request}).data,
                         status=status.HTTP_201_CREATED)
 
@@ -142,14 +142,14 @@ class PubPoufiretAdminDetailView(APIView):
         s.is_valid(raise_exception=True)
         pub = s.save()
         _journaliser(request.user, 'pub_poufiret_modif',
-                     f'Pub Poufiret « {pub.titre} » ({pub.id}) modifiée : {", ".join(sorted(request.data))}.')
+                     f'Pub TCHILMIN « {pub.titre} » ({pub.id}) modifiée : {", ".join(sorted(request.data))}.')
         return Response(PubPoufiretAdminSerializer(pub, context={'request': request}).data)
 
     def delete(self, request, pk):
         pub = get_object_or_404(PubPoufiret, pk=pk)
         titre, ident = pub.titre, pub.id
         pub.delete()
-        _journaliser(request.user, 'pub_poufiret_suppr', f'Pub Poufiret « {titre} » ({ident}) supprimée.')
+        _journaliser(request.user, 'pub_poufiret_suppr', f'Pub TCHILMIN « {titre} » ({ident}) supprimée.')
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
@@ -280,7 +280,7 @@ class PublierParcoursView(APIView):
             params.save(update_fields=['version_parcours', 'modifie_le'])
         nb = sp.ecrans_actifs().count()
         _journaliser(request.user, 'poufiret_parcours',
-                     f'Parcours « Découvrir Poufiret » publié : version {params.version_parcours}, {nb} écrans.')
+                     f'Parcours « Découvrir TCHILMIN » publié : version {params.version_parcours}, {nb} écrans.')
         return Response({'version_parcours': params.version_parcours, 'nb_ecrans': nb,
                          'parcours_actif': params.parcours_actif})
 
@@ -300,7 +300,7 @@ class ReglagesPoufiretView(APIView):
         params = s.save()
         modifies = [f'{c} : {avant[c]} -> {getattr(params, c)}' for c in champs if avant[c] != getattr(params, c)]
         if modifies:
-            _journaliser(request.user, 'poufiret_reglages', 'Réglages Poufiret : ' + ' ; '.join(modifies))
+            _journaliser(request.user, 'poufiret_reglages', 'Réglages TCHILMIN : ' + ' ; '.join(modifies))
         return Response(ParametresPoufiretSerializer(params).data)
 
 
